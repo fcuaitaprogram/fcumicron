@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>逢甲 × 美光|記憶體生產製造人才培育微學程</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red: #c8102e; --red-dark: #a50d25;
+    --dark: #0d0d1a; --dark2: #1a1a2e; --dark3: #16213e; --accent: #0f3460;
+    --bg: #f8f9fc; --white: #ffffff;
+    --text: #1e2a3a; --sub: #4a5568; --light: #718096; --border: #e2e8f0;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08); --shadow-lg: 0 8px 40px rgba(0,0,0,0.14);
+    --r: 16px; --r-sm: 8px; --tr: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #f1f1f1; }
+  ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(13,13,26,0.96); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(200,16,46,0.25); height: 62px; display: flex; align-items: center; padding: 0 2rem; justify-content: space-between; }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logos { display: flex; align-items: center; gap: 6px; }
+  .nav-logo { width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; color: white; }
+  .nl-fcu { background: #003087; } .nl-m { background: var(--red); }
+  .nav-x { color: rgba(255,255,255,0.4); font-size: 13px; }
+  .nav-title { color: white; font-size: 14px; font-weight: 600; }
+  .nav-links { display: flex; gap: 2px; }
+  .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; padding: 6px 13px; border-radius: 20px; font-size: 13px; font-weight: 500; transition: var(--tr); }
+  .nav-links a:hover { background: rgba(200,16,46,0.2); color: white; }
+  .nav-cta { background: var(--red) !important; color: white !important; font-weight: 700 !important; }
+  .nav-cta:hover { background: var(--red-dark) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 22px; height: 2px; background: white; border-radius: 2px; transition: var(--tr); }
+
+  /* PROGRESS */
+  #prog { position: fixed; top: 62px; left: 0; height: 3px; z-index: 999; background: linear-gradient(90deg, var(--red), #ff6b8a); width: 0%; transition: width 0.1s linear; }
+
+  /* HERO */
+  .hero { min-height: 100vh; background: linear-gradient(135deg, #060612 0%, #0d0d1a 35%, #16213e 70%, #0f3460 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 80px 2rem 4rem; }
+  .hero-grid { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(200,16,46,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(200,16,46,0.04) 1px, transparent 1px); background-size: 56px 56px; }
+  #particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .pt { position: absolute; border-radius: 50%; opacity: 0; animation: ptFloat linear infinite; }
+  @keyframes ptFloat { 0%{transform:translateY(110vh) rotate(0deg);opacity:0} 8%{opacity:0.18} 92%{opacity:0.18} 100%{transform:translateY(-80px) rotate(720deg);opacity:0} }
+  .hero-content { position: relative; z-index: 2; text-align: center; max-width: 920px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(200,16,46,0.15); border: 1px solid rgba(200,16,46,0.4); color: #ff8fa3; padding: 7px 20px; border-radius: 30px; font-size: 13px; font-weight: 600; letter-spacing: 0.8px; margin-bottom: 1.8rem; animation: fadeUp 0.7s ease both; }
+  .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff6b8a; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+  .hero-title { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; color: white; line-height: 1.2; margin-bottom: 1rem; animation: fadeUp 0.7s ease 0.15s both; }
+  .hl { background: linear-gradient(135deg,#c8102e,#ff6b8a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-sub { font-size: clamp(0.95rem, 2vw, 1.2rem); color: rgba(255,255,255,0.65); margin-bottom: 2.5rem; animation: fadeUp 0.7s ease 0.3s both; }
+  .hero-stats { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.8rem; animation: fadeUp 0.7s ease 0.45s both; }
+  .hstat { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); padding: 1.2rem 1.6rem; border-radius: var(--r); text-align: center; min-width: 120px; transition: var(--tr); cursor: default; }
+  .hstat:hover { background: rgba(200,16,46,0.15); border-color: rgba(200,16,46,0.4); transform: translateY(-4px); }
+  .hstat-num { font-size: 1.9rem; font-weight: 900; color: white; display: block; line-height: 1.1; }
+  .hstat-num em { color: #ff6b8a; font-style: normal; }
+  .hstat-lbl { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.7s ease 0.6s both; }
+  .btn { padding: 13px 30px; border-radius: 50px; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 7px; transition: var(--tr); }
+  .btn-red { background: linear-gradient(135deg,var(--red),#e94560); color: white; box-shadow: 0 4px 20px rgba(200,16,46,0.4); }
+  .btn-red:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(200,16,46,0.5); }
+  .btn-ghost { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.35); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: white; transform: translateY(-3px); }
+  .btn-white { background: white; color: var(--red); font-weight: 700; }
+  .btn-white:hover { background: rgba(255,255,255,0.9); transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+  .scroll-hint { position: absolute; bottom: 1.8rem; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.35); font-size: 11px; letter-spacing: 1px; display: flex; flex-direction: column; align-items: center; gap: 6px; animation: bounce 2.2s infinite; }
+  .scroll-hint::after { content:''; width:1px; height:36px; background: linear-gradient(to bottom,rgba(255,255,255,0.35),transparent); }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(7px)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+  /* SECTION BASE */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .sec-hd { text-align: center; margin-bottom: 3.5rem; }
+  .sec-tag { display: inline-block; background: rgba(200,16,46,0.08); border: 1px solid rgba(200,16,46,0.25); color: var(--red); padding: 4px 15px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.9rem; }
+  .sec-title { font-size: clamp(1.7rem,3vw,2.4rem); font-weight: 800; color: var(--text); line-height: 1.3; margin-bottom: 0.7rem; }
+  .sec-desc { font-size: 1rem; color: var(--sub); max-width: 580px; margin: 0 auto; }
+
+  /* WHY */
+  #why { background: white; }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(270px,1fr)); gap: 1.4rem; }
+  .why-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r); padding: 1.8rem; transition: var(--tr); position: relative; overflow: hidden; }
+  .why-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background: linear-gradient(90deg,var(--red),#ff6b8a); transform: scaleX(0); transform-origin: left; transition: var(--tr); }
+  .why-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: rgba(200,16,46,0.2); }
+  .why-card:hover::before { transform: scaleX(1); }
+  .why-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .why-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .why-card p { font-size: 0.9rem; color: var(--sub); line-height: 1.75; }
+
+  /* COURSES */
+  #courses { background: var(--bg); }
+  .tab-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .tab-btn { padding: 9px 22px; border-radius: 30px; border: 2px solid var(--border); background: white; color: var(--sub); font-size: 13px; font-weight: 600; cursor: pointer; transition: var(--tr); }
+  .tab-btn.active, .tab-btn:hover { background: var(--red); color: white; border-color: var(--red); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+  .req-grid { display: flex; flex-direction: column; gap: 2rem; }
+  .ccard { background: white; border-radius: var(--r); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow); transition: var(--tr); }
+  .ccard:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+  .ccard-hd { padding: 1.8rem 2rem 1.5rem; color: white; position: relative; }
+  .ccard-hd.red { background: linear-gradient(135deg,#1a0a0e,#c8102e); }
+  .ccard-hd.navy { background: linear-gradient(135deg,#0a0f1a,#0f3460); }
+  .ccard-hd.teal { background: linear-gradient(135deg,#0a1a18,#0d5c55); }
+  .cbadge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; margin-bottom: 0.8rem; }
+  .cbadge-req { background: rgba(200,16,46,0.75); }
+  .cbadge-sub { background: rgba(255,255,255,0.15); }
+  .ccard-name { font-size: 1.45rem; font-weight: 800; margin-bottom: 0.5rem; }
+  .cmeta { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  .cmeta span { font-size: 12px; opacity: 0.82; display: flex; align-items: center; gap: 5px; }
+  .ccard-body { padding: 1.8rem 2rem; }
+  .cdesc { color: var(--sub); margin-bottom: 1.4rem; line-height: 1.8; font-size: 0.93rem; }
+  .chls { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 1rem; margin-bottom: 1.4rem; }
+  .chl { background: var(--bg); border-radius: var(--r-sm); padding: 0.9rem 1rem; border-left: 3px solid var(--red); }
+  .chl h4 { font-size: 11px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+  .chl p { font-size: 12px; color: var(--sub); }
+  .ctags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .ctag { background: rgba(200,16,46,0.07); color: var(--red); border: 1px solid rgba(200,16,46,0.2); padding: 3px 11px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .elec-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(290px,1fr)); gap: 1.4rem; }
+  .ecard { background: white; border-radius: var(--r); border: 1px solid var(--border); padding: 1.5rem; box-shadow: var(--shadow); transition: var(--tr); }
+  .ecard:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .ecard-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.8rem; }
+  .ecard h3 { font-size: 1rem; font-weight: 700; }
+  .enote { background: rgba(200,16,46,0.08); color: var(--red); border: 1px solid rgba(200,16,46,0.2); padding: 2px 9px; border-radius: 12px; font-size: 11px; font-weight: 700; white-space: nowrap; margin-left: 8px; flex-shrink: 0; }
+  .ecard p { font-size: 0.87rem; color: var(--sub); line-height: 1.75; }
+  .einfo { display: flex; gap: 1rem; margin-top: 0.9rem; flex-wrap: wrap; }
+  .einfo span { font-size: 12px; color: var(--light); }
+  .exempt-box { background: rgba(200,16,46,0.05); border: 1px solid rgba(200,16,46,0.2); border-radius: var(--r); padding: 1.4rem; margin-bottom: 2rem; }
+  .exempt-box h3 { color: var(--red); font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .exempt-box p { font-size: 0.9rem; color: var(--sub); line-height: 1.8; }
+  .exempt-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 1rem; margin-top: 1.2rem; }
+  .exempt-item { background: white; border-radius: var(--r-sm); padding: 1rem; border: 1px solid var(--border); }
+  .exempt-item h4 { font-size: 11px; font-weight: 700; color: var(--red); margin-bottom: 4px; }
+  .exempt-item p { font-size: 12px; color: var(--sub); }
+
+  /* PATHWAY */
+  #pathway { background: white; }
+  .timeline { position: relative; max-width: 900px; margin: 0 auto; }
+  .tl-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--red), rgba(200,16,46,0.08)); transform: translateX(-50%); }
+  .tl-steps { display: flex; flex-direction: column; gap: 2.5rem; }
+  .tl-step { display: grid; grid-template-columns: 1fr 64px 1fr; align-items: center; gap: 1.5rem; }
+  .tl-step.right .tl-card { order: 3; }
+  .tl-step.right .tl-empty { order: 1; }
+  .tl-node { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg,var(--red),#e94560); display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; font-size: 1rem; box-shadow: 0 0 0 6px rgba(200,16,46,0.12); z-index: 2; position: relative; flex-shrink: 0; margin: 0 auto; }
+  .tl-node.gold { background: linear-gradient(135deg,#b8860b,#ffd700); box-shadow: 0 0 0 6px rgba(255,215,0,0.15); }
+  .tl-card { background: var(--bg); border-radius: var(--r); border: 1px solid var(--border); padding: 1.4rem; transition: var(--tr); }
+  .tl-card:hover { box-shadow: var(--shadow-lg); transform: scale(1.02); }
+  .tl-card.highlight { border: 2px solid rgba(200,16,46,0.35); background: linear-gradient(135deg,rgba(200,16,46,0.04),white); }
+  .tl-sem { font-size: 11px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 5px; }
+  .tl-card h3 { font-size: 0.97rem; font-weight: 700; margin-bottom: 5px; }
+  .tl-card p { font-size: 0.86rem; color: var(--sub); }
+
+  /* INTERNSHIP */
+  #internship { background: linear-gradient(135deg,var(--dark) 0%,var(--dark2) 50%,var(--accent) 100%); color: white; }
+  #internship .sec-title { color: white; }
+  #internship .sec-desc { color: rgba(255,255,255,0.65); }
+  .int-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(270px,1fr)); gap: 1.4rem; }
+  .icard { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--r); padding: 1.8rem; backdrop-filter: blur(10px); transition: var(--tr); }
+  .icard:hover { background: rgba(255,255,255,0.1); transform: translateY(-5px); }
+  .icard-icon { font-size: 2.2rem; margin-bottom: 0.9rem; }
+  .icard h3 { font-size: 1.05rem; font-weight: 700; color: white; margin-bottom: 0.7rem; }
+  .icard p { font-size: 0.88rem; color: rgba(255,255,255,0.68); line-height: 1.75; }
+  .blist { list-style: none; margin-top: 0.9rem; }
+  .blist li { padding: 5px 0; font-size: 0.88rem; color: rgba(255,255,255,0.78); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .blist li:last-child { border-bottom: none; }
+  .blist li::before { content:'✓'; color: #4ade80; font-weight: 700; flex-shrink: 0; }
+  .salary-box { background: linear-gradient(135deg,rgba(200,16,46,0.25),rgba(200,16,46,0.1)); border: 1px solid rgba(200,16,46,0.4); border-radius: var(--r); padding: 2rem; margin-top: 2rem; }
+  .salary-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 1.5rem; text-align: center; }
+  .sal-num { font-size: 2.4rem; font-weight: 900; color: white; line-height: 1.1; }
+  .sal-num em { color: #ff6b8a; font-style: normal; }
+  .sal-lbl { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+  /* CERT */
+  #certificate { background: var(--bg); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 1.4rem; }
+  .cert-card { background: white; border-radius: var(--r); border: 1px solid var(--border); padding: 1.8rem; text-align: center; box-shadow: var(--shadow); transition: var(--tr); }
+  .cert-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .cert-icon { font-size: 2.8rem; margin-bottom: 0.9rem; }
+  .cert-card h3 { font-size: 0.97rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .cert-card p { font-size: 0.87rem; color: var(--sub); }
+  .cert-badge { display: inline-block; margin-top: 0.9rem; background: linear-gradient(135deg,var(--red),#e94560); color: white; padding: 3px 13px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+
+  /* VISITS */
+  #visits { background: white; }
+  .visit-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(290px,1fr)); gap: 1.4rem; }
+  .vcard { border-radius: var(--r); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); transition: var(--tr); }
+  .vcard:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .vimg { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+  .vimg.v1 { background: linear-gradient(135deg,#1a1a2e,#c8102e); }
+  .vimg.v2 { background: linear-gradient(135deg,#0f3460,#16213e); }
+  .vbody { padding: 1.4rem; background: white; }
+  .vbody h3 { font-size: 0.97rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .vbody p { font-size: 0.87rem; color: var(--sub); line-height: 1.75; }
+  .vmeta { display: flex; gap: 1rem; margin-top: 0.9rem; flex-wrap: wrap; }
+  .vmeta span { font-size: 12px; color: var(--light); }
+
+  /* FAQ */
+  #faq { background: var(--bg); }
+  .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.9rem; }
+  .faq-item { background: white; border-radius: var(--r); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow); transition: var(--tr); }
+  .faq-item:hover { border-color: rgba(200,16,46,0.25); }
+  .faq-q { padding: 1.2rem 1.4rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; font-size: 0.93rem; gap: 1rem; user-select: none; transition: var(--tr); }
+  .faq-q:hover { color: var(--red); }
+  .faq-ico { width: 26px; height: 26px; border-radius: 50%; background: rgba(200,16,46,0.1); color: var(--red); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 700; flex-shrink: 0; transition: var(--tr); }
+  .faq-item.open .faq-ico { background: var(--red); color: white; transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; padding: 0 1.4rem; }
+  .faq-item.open .faq-a { max-height: 500px; padding: 0 1.4rem 1.2rem; }
+  .faq-a p { color: var(--sub); font-size: 0.9rem; line-height: 1.85; }
+
+  /* CTA */
+  #cta { background: linear-gradient(135deg,var(--red) 0%,var(--red-dark) 50%,#6e0a18 100%); color: white; text-align: center; padding: 5rem 2rem; }
+  #cta .sec-title { color: white; }
+  .cta-desc { color: rgba(255,255,255,0.82); font-size: 1.05rem; max-width: 580px; margin: 0 auto 2.2rem; }
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .cta-note { margin-top: 1.8rem; color: rgba(255,255,255,0.55); font-size: 0.83rem; }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: rgba(255,255,255,0.55); padding: 2rem; text-align: center; font-size: 0.83rem; }
+  footer strong { color: rgba(255,255,255,0.88); }
+
+  /* BACK TOP */
+  #backTop { position: fixed; bottom: 1.8rem; right: 1.8rem; width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: white; border: none; cursor: pointer; font-size: 1.1rem; box-shadow: 0 4px 18px rgba(200,16,46,0.4); transition: var(--tr); opacity: 0; pointer-events: none; display: flex; align-items: center; justify-content: center; z-index: 999; }
+  #backTop.show { opacity: 1; pointer-events: all; }
+  #backTop:hover { transform: translateY(-3px); }
+
+  /* REVEAL */
+  .rv { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .rv.vis { opacity: 1; transform: translateY(0); }
+  .rv.d1 { transition-delay: 0.1s; } .rv.d2 { transition-delay: 0.2s; } .rv.d3 { transition-delay: 0.3s; } .rv.d4 { transition-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 62px; left: 0; right: 0; background: rgba(13,13,26,0.98); padding: 1rem; gap: 4px; }
+    .hamburger { display: flex; }
+    .tl-line { display: none; }
+    .tl-step { grid-template-columns: 1fr; }
+    .tl-step.right .tl-card { order: unset; }
+    .tl-step.right .tl-empty { display: none; }
+    .tl-node { display: none; }
+    .hero-stats { gap: 0.8rem; }
+    .hstat { padding: 1rem 1.2rem; min-width: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logos">
+      <div class="nav-logo nl-fcu">逢甲</div>
+      <span class="nav-x">×</span>
+      <div class="nav-logo nl-m">M</div>
+    </div>
+    <span class="nav-title">記憶體人才培育微學程</span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#why">為什麼參加</a>
+    <a href="#courses">課程規劃</a>
+    <a href="#pathway">學習路徑</a>
+    <a href="#internship">實習機會</a>
+    <a href="#certificate">證照輔導</a>
+    <a href="#faq">常見問題</a>
+    <a href="#cta" class="nav-cta">立即報名</a>
+  </div>
+  <div class="hamburger" id="hbg" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><div class="badge-dot"></div>115學年度 全新開設 · 名額有限</div>
+    <h1 class="hero-title">進入<span class="hl">美光</span>的<br>最快捷徑</h1>
+    <p class="hero-sub">逢甲大學 × 台灣美光記憶體|記憶體生產製造人才培育微學程<br>修課 → 實習 → 預聘,一條龍接軌全球頂尖半導體廠</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-num" id="c1">0<em>週</em></span><div class="hstat-lbl">學期實習</div></div>
+      <div class="hstat"><span class="hstat-num" id="c2">0<em>萬</em></span><div class="hstat-lbl">月薪津貼</div></div>
+      <div class="hstat"><span class="hstat-num" id="c3">0<em>門</em></span><div class="hstat-lbl">必修核心課程</div></div>
+      <div class="hstat"><span class="hstat-num" id="c4">0<em>小時</em></span><div class="hstat-lbl">美光業師親授</div></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#courses" class="btn btn-red">🎓 查看課程規劃</a>
+      <a href="#internship" class="btn btn-ghost">💼 了解實習機會</a>
+    </div>
+  </div>
+  <div class="scroll-hint">向下探索</div>
+</section>
+
+<!-- Why -->
+<section id="why">
+  <div class="container">
+    <div class="sec-hd rv"><div class="sec-tag">Why Join</div><h2 class="sec-title">為什麼要參加這個微學程?</h2><p class="sec-desc">美光是全球前三大記憶體製造商,台灣廠更是全球最大 DRAM 製造基地,這是你最直接的入場券</p></div>
+    <div class="why-grid">
+      <div class="why-card rv d1"><div class="why-icon">🏭</div><h3>全球燈塔工廠</h3><p>美光台中廠榮獲世界經濟論壇(WEF)「全球燈塔工廠」認證,代表智慧製造的最高殿堂,你將學習世界頂尖的製造技術。</p></div>
+      <div class="why-card rv d2"><div class="why-icon">🤖</div><h3>AI × 半導體雙核心</h3><p>課程融合 GenAI 工具應用與半導體製程知識,培養「懂製程又會數據分析」的跨域即戰力,正是業界最缺的人才類型。</p></div>
+      <div class="why-card rv d3"><div class="why-icon">🎯</div><h3>直通實習預聘</h3><p>修畢課程的優秀學員可直接進入美光甄選流程,享有優先面試通道,實習表現優異者更有機會獲得正職預聘通知。</p></div>
+      <div class="why-card rv d4"><div class="why-icon">💡</div><h3>業師親自授課</h3><p>美光精準智慧製造工程處資深主管親自規劃並授課,帶入真實產線案例與去識別化數據,讓你在校就能接觸業界實務。</p></div>
+      <div class="why-card rv d1"><div class="why-icon">📜</div><h3>多元證照輔導</h3><p>課程搭配 iPAS 智慧生產工程師、AI 應用規劃師、TQC+ VBA 等證照輔導,強化履歷競爭力,讓你的能力有所憑證。</p></div>
+      <div class="why-card rv d2"><div class="why-icon">🔗</div><h3>跨系所皆可修讀</h3><p>微學程開放全校學生報名,各系選修課可以系上相似課程採認,不必擔心學分衝突,彈性修讀輕鬆完成學程。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Courses -->
+<section id="courses">
+  <div class="container">
+    <div class="sec-hd rv"><div class="sec-tag">Curriculum</div><h2 class="sec-title">微學程課程規劃</h2><p class="sec-desc">三門必修課程 + 彈性選修採認,系統性培養半導體智慧製造職能</p></div>
+
+    <!-- 課程架構總覽 -->
+    <div class="rv" style="margin-bottom:2.5rem;">
+      <div style="background:white;border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#0d0d1a,#1a1a2e);padding:1.2rem 2rem;display:flex;align-items:center;gap:10px;">
+          <span style="font-size:1.1rem;">🗺️</span>
+          <span style="color:white;font-weight:700;font-size:1rem;">微學程課程架構總覽</span>
+          <span style="margin-left:auto;color:rgba(255,255,255,0.5);font-size:12px;">最低修業學分:9學分 | 必修:6學分</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;">
+          <div style="padding:1.5rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);">
+            <div style="display:inline-block;background:rgba(13,92,85,0.1);color:#0d5c55;border:1px solid rgba(13,92,85,0.25);padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:0.8rem;">基礎</div>
+            <div style="display:flex;flex-direction:column;gap:0.6rem;">
+              <div style="background:rgba(13,92,85,0.08);border:1px solid rgba(13,92,85,0.2);border-radius:var(--r-sm);padding:0.7rem 1rem;">
+                <div style="font-size:12px;font-weight:700;color:#0d5c55;">⭐ 必修</div>
+                <div style="font-size:0.9rem;font-weight:600;margin-top:2px;">產業實習導論</div>
+                <div style="font-size:11px;color:var(--light);margin-top:2px;">1學分 | 三年級下學期</div>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:0.7rem 1rem;">
+                <div style="font-size:12px;font-weight:700;color:var(--light);">選修(可採認)</div>
+                <div style="font-size:0.9rem;font-weight:600;margin-top:2px;">半導體製程技術</div>
+                <div style="font-size:11px;color:var(--light);margin-top:2px;">3學分 | 或系上相關課程</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:1.5rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);">
+            <div style="display:inline-block;background:rgba(200,16,46,0.08);color:var(--red);border:1px solid rgba(200,16,46,0.25);padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:0.8rem;">核心</div>
+            <div style="display:flex;flex-direction:column;gap:0.6rem;">
+              <div style="background:rgba(200,16,46,0.06);border:1px solid rgba(200,16,46,0.2);border-radius:var(--r-sm);padding:0.7rem 1rem;">
+                <div style="font-size:12px;font-weight:700;color:var(--red);">⭐ 必修</div>
+                <div style="font-size:0.9rem;font-weight:600;margin-top:2px;">智慧機械整合技術</div>
+                <div style="font-size:11px;color:var(--light);margin-top:2px;">3學分 | 三年級下學期</div>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:0.7rem 1rem;">
+                <div style="font-size:12px;font-weight:700;color:var(--light);">選修(可採認)</div>
+                <div style="font-size:0.9rem;font-weight:600;margin-top:2px;">作業研究</div>
+                <div style="font-size:11px;color:var(--light);margin-top:2px;">3學分 | 或系上相關課程</div>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:0.7rem 1rem;">
+                <div style="font-size:12px;font-weight:700;color:var(--light);">選修(可採認)</div>
+                <div style="font-size:0.9rem;font-weight:600;margin-top:2px;">生產排程</div>
+                <div style="font-size:11px;color:var(--light);margin-top:2px;">3學分 | 或系上相關課程</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:1.5rem;border-bottom:1px solid var(--border);">
+            <div style="display:inline-block;background:rgba(200,16,46,0.12);color:var(--red);border:1px solid rgba(200,16,46,0.3);padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:0.8rem;">進階/應用</div>
+            <div style="display:flex;flex-direction:column;gap:0.6rem;">
+              <div style="background:rgba(200,16,46,0.06);border:1px solid rgba(200,16,46,0.2);border-radius:var(--r-sm);padding:0.7rem 1rem;">
+                <div style="font-size:12px;font-weight:700;color:var(--red);">⭐ 必修</div>
+                <div style="font-size:0.9rem;font-weight:600;margin-top:2px;">美光生產製造實務</div>
+                <div style="font-size:11px;color:var(--light);margin-top:2px;">3學分 | 四年級上學期</div>
+              </div>
+            </div>
+          </div>
+          <div style="grid-column:1/-1;padding:1.2rem 2rem;background:rgba(200,16,46,0.03);border-top:1px solid var(--border);">
+            <p style="font-size:0.88rem;color:var(--sub);line-height:1.8;">💡 <strong style="color:var(--text);">選修課程採認說明:</strong>半導體製程技術、作業研究、生產排程,以及各系所開設之<strong>名稱相似、內容相關或性質相近</strong>的必選修課程,均可申請採認為本微學程選修學分,不需重複修課。詳情請洽創能學院辦公室確認。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-row rv">
+      <button class="tab-btn active" onclick="switchTab('req',this)">⭐ 必修課程(3門)</button>
+      <button class="tab-btn" onclick="switchTab('elec',this)">📚 選修課程與採認</button>
+    </div>
+
+    <!-- Required -->
+    <div class="tab-pane active" id="tab-req">
+      <div class="req-grid">
+
+        <!-- 課程1:產業實習導論 -->
+        <div class="ccard rv">
+          <div class="ccard-hd teal">
+            <div class="cbadge cbadge-sub">基礎</div>
+            <div class="cbadge cbadge-req" style="margin-left:6px;">⭐ 必修</div>
+            <div class="ccard-name" style="margin-top:0.6rem;">產業實習導論</div>
+            <div class="cmeta">
+              <span>📅 三年級下學期</span>
+              <span>🎓 1學分</span>
+              <span>⏱ 18小時</span>
+            </div>
+          </div>
+          <div class="ccard-body">
+            <p class="cdesc">本課程為進入美光實習前的職前教育,協助學生建立正確的職場實習態度與基本認知。課程內容涵蓋職場倫理與態度、實習之權利義務說明、性別平等、環境安全與職業衛生等職前訓練,以及履歷撰寫、面試準備、企業業務介紹等,讓學生在三年級下學期就做好充分準備,為四年級上學期的美光生產製造實務課程及後續實習奠定基礎。</p>
+            <div class="chls">
+              <div class="chl"><h4>📋 職場倫理與態度</h4><p>建立正確職場觀念,了解實習期間的權利義務與保密規範</p></div>
+              <div class="chl"><h4>📝 履歷與面試準備</h4><p>撰寫美光制式履歷、數位學習履歷,模擬面試技巧訓練</p></div>
+              <div class="chl"><h4>🏢 企業認識</h4><p>深入了解美光企業背景、工作目標與各部門職能,做好進入職場的心理準備</p></div>
+              <div class="chl"><h4>🎓 學長姐經驗分享</h4><p>邀請曾赴美光實習的學長姐分享實戰心得與職涯建議</p></div>
+            </div>
+            <div class="ctags"><span class="ctag">職場倫理</span><span class="ctag">履歷撰寫</span><span class="ctag">面試準備</span><span class="ctag">企業認識</span><span class="ctag">職前訓練</span></div>
+          </div>
+        </div>
+
+        <!-- 課程2:智慧機械整合技術 -->
+        <div class="ccard rv">
+          <div class="ccard-hd navy">
+            <div class="cbadge cbadge-sub">核心</div>
+            <div class="cbadge cbadge-req" style="margin-left:6px;">⭐ 必修 · 補助課程</div>
+            <div class="ccard-name" style="margin-top:0.6rem;">智慧機械整合技術</div>
+            <div class="cmeta">
+              <span>📅 三年級下學期</span>
+              <span>🎓 3學分</span>
+              <span>⏱ 54小時</span>
+            </div>
+          </div>
+          <div class="ccard-body">
+            <p class="cdesc">本課程聚焦於半導體設備通訊與數位工具開發,建立 OT(營運技術)端連線基礎。課程核心涵蓋半導體設備通訊標準(SECS/GEM)解析與機台運作邏輯,並導入「GenAI 賦能」訓練,指導學生利用生成式 AI 作為開發助手,輔助撰寫 Excel VBA 自動化腳本,在資安受限環境下開發動態戰情看板與生產監控介面。</p>
+            <div class="chls">
+              <div class="chl"><h4>🔌 SECS/GEM 通訊</h4><p>學習半導體設備通訊標準,具備機台底層連線與訊號解讀的專業能力</p></div>
+              <div class="chl"><h4>🤖 GenAI 賦能開發</h4><p>運用生成式 AI 輔助撰寫 VBA 自動化腳本,開發生產監控看板</p></div>
+              <div class="chl"><h4>🏛 台灣半導體研究中心參訪</h4><p>參觀無塵室、光刻實驗室、電子顯微鏡等設施,深化技術理解</p></div>
+              <div class="chl"><h4>🏆 期末 Demo Day</h4><p>展示 Excel VBA 動態戰情看板系統,由業師進行實務評核</p></div>
+            </div>
+            <div class="ctags"><span class="ctag">SECS/GEM</span><span class="ctag">GenAI應用</span><span class="ctag">Excel VBA</span><span class="ctag">智慧製造</span><span class="ctag">OT系統整合</span><span class="ctag">戰情看板</span></div>
+          </div>
+        </div>
+
+        <!-- 課程3:美光生產製造實務 -->
+        <div class="ccard rv">
+          <div class="ccard-hd red">
+            <div class="cbadge cbadge-sub">進階/應用</div>
+            <div class="cbadge cbadge-req" style="margin-left:6px;">⭐ 必修 · 補助課程</div>
+            <div class="ccard-name" style="margin-top:0.6rem;">美光生產製造實務</div>
+            <div class="cmeta">
+              <span>📅 四年級上學期</span>
+              <span>🎓 3學分</span>
+              <span>⏱ 54小時</span>
+            </div>
+          </div>
+          <div class="ccard-body">
+            <p class="cdesc">本課程是微學程的旗艦核心課程,採「設備原理」銜接「產線實務」雙階段教學。前半段深入解析半導體關鍵製程設備(黃光微影、薄膜沉積、蝕刻機台)的硬體架構與物理機制;後半段由<strong>美光業師親自規劃並授課 15 小時(5週)</strong>,聚焦美光先進記憶體產線運作實務、良率提升工程及異常排除邏輯。課程尾端辦理美光實習說明會、履歷投遞與面試,直接銜接四年級下學期赴美光實習。</p>
+            <div class="chls">
+              <div class="chl"><h4>🏭 美光業師親授 15 小時</h4><p>美光精準智慧製造工程處資深主管親自規劃並授課 5 週,帶入真實產線知識</p></div>
+              <div class="chl"><h4>📊 PBL 專題實作</h4><p>導入去識別化真實產線數據,分組進行良率分析與製程優化,期末由美光主管共同評審</p></div>
+              <div class="chl"><h4>🏢 美光企業參訪</h4><p>安排赴台灣美光記憶體公司參訪,包含 Showroom Tour 及與工程師面對面交流</p></div>
+              <div class="chl"><h4>🚀 課程尾端:實習說明會 + 面試</h4><p>課程後段辦理美光實習招募說明會、履歷投遞與面試甄選,直接銜接四下實習</p></div>
+            </div>
+            <div class="ctags"><span class="ctag">半導體製程</span><span class="ctag">良率分析</span><span class="ctag">DRAM製造</span><span class="ctag">業師共授</span><span class="ctag">PBL專題</span><span class="ctag">實習銜接</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Elective -->
+    <div class="tab-pane" id="tab-elec">
+      <div class="exempt-box">
+        <h3>📌 選修課程採認說明</h3>
+        <p>以下三門課程為本微學程規劃之選修課程。<strong>各系所開設之名稱相似、內容相關或性質相近的必選修課程,均可申請採認為本微學程選修學分,不需重複修課。</strong>未列入規劃表內之科目,學生得持課程內容證明申請採計,經微學程工作小組審議通過後採認。詳情請洽創能學院辦公室確認。</p>
+        <div class="exempt-grid">
+          <div class="exempt-item"><h4>🔬 半導體製程技術(基礎)</h4><p>半導體製程、固態電子、材料製程、元件物理等相關課程均可申請採認</p></div>
+          <div class="exempt-item"><h4>📐 作業研究(核心)</h4><p>管理科學、決策分析、最佳化方法、線性規劃等相關課程均可申請採認</p></div>
+          <div class="exempt-item"><h4>🏭 生產排程(核心)</h4><p>生產管理、製造管理、工廠規劃、供應鏈管理等相關課程均可申請採認</p></div>
+        </div>
+      </div>
+      <div class="elec-grid">
+        <div class="ecard rv">
+          <div class="ecard-top"><h3>半導體製程技術</h3><span class="enote">基礎|可採認</span></div>
+          <p>提供完整的半導體製程技術理解,涵蓋薄膜沉積、微影、離子佈植、蝕刻、晶圓檢測與封裝測試等核心技術,為後續美光生產製造實務課程奠定學理基礎。</p>
+          <div class="einfo"><span>🎓 3學分</span><span>✅ 系上相關課程可採認</span></div>
+        </div>
+        <div class="ecard rv d1">
+          <div class="ecard-top"><h3>作業研究</h3><span class="enote">核心|可採認</span></div>
+          <p>學習線性規劃、敏感度分析、運輸問題等作業研究基本理論,培養解決實際生產問題的數學建模能力,為排程管理與資源最佳化奠定基礎。</p>
+          <div class="einfo"><span>🎓 3學分</span><span>✅ 系上相關課程可採認</span></div>
+        </div>
+        <div class="ecard rv d2">
+          <div class="ecard-top"><h3>生產排程</h3><span class="enote">核心|可採認</span></div>
+          <p>介紹各種生產環境中的排程問題與解決技術,涵蓋單機排程、流程式生產、零工生產、裝配線、群組技術及限制理論,直接對接半導體廠派工需求。</p>
+          <div class="einfo"><span>🎓 3學分</span><span>✅ 系上相關課程可採認</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pathway -->
+<section id="pathway">
+  <div class="container">
+    <div class="sec-hd rv"><div class="sec-tag">Learning Path</div><h2 class="sec-title">你的學習成長路徑</h2><p class="sec-desc">三年級下學期打好基礎,四年級上學期深化實務,四年級下學期直赴美光實習</p></div>
+    <div class="timeline">
+      <div class="tl-line"></div>
+      <div class="tl-steps">
+
+        <div class="tl-step rv">
+          <div class="tl-card">
+            <div class="tl-sem">三年級下學期</div>
+            <h3>🤖 智慧機械整合技術(必修)</h3>
+            <p>SECS/GEM 設備通訊 + GenAI 賦能開發,期末 Demo Day 展示動態戰情看板,建立 OT 職能基礎</p>
+          </div>
+          <div class="tl-node">1</div>
+          <div class="tl-empty"></div>
+        </div>
+
+        <div class="tl-step right rv">
+          <div class="tl-empty"></div>
+          <div class="tl-node">2</div>
+          <div class="tl-card">
+            <div class="tl-sem">三年級下學期(同步)</div>
+            <h3>📋 產業實習導論(必修)</h3>
+            <p>職場倫理、履歷撰寫、面試準備、企業認識,為四上課程與後續實習做好萬全準備</p>
+          </div>
+        </div>
+
+        <div class="tl-step rv">
+          <div class="tl-card">
+            <div class="tl-sem">四年級上學期</div>
+            <h3>🏭 美光生產製造實務(必修)</h3>
+            <p>半導體製程設備原理 + 美光業師親授 15 小時產線實務,PBL 專題實作,期末美光主管共同評審</p>
+          </div>
+          <div class="tl-node">3</div>
+          <div class="tl-empty"></div>
+        </div>
+
+        <div class="tl-step right rv">
+          <div class="tl-empty"></div>
+          <div class="tl-node" style="background: linear-gradient(135deg,#e94560,#c8102e);">4</div>
+          <div class="tl-card" style="border-left: 3px solid #e94560;">
+            <div class="tl-sem" style="color:#e94560;">四年級上學期尾端(重要!)</div>
+            <h3>🚀 美光實習說明會 + 履歷投遞 + 面試</h3>
+            <p>課程後段辦理美光 × 逢甲實習招募說明會,提交履歷與數位學習履歷,通過美光主管面試後簽訂三方合約</p>
+          </div>
+        </div>
+
+        <div class="tl-step rv">
+          <div class="tl-card highlight">
+            <div class="tl-sem">四年級下學期</div>
+            <h3>💼 美光企業實習(18週)</h3>
+            <p>正式赴美光報到,18週深度場域浸潤,表現優異者獲得正職預聘機會,實現「畢業即就業」!</p>
+          </div>
+          <div class="tl-node gold">🏆</div>
+          <div class="tl-empty"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Internship -->
+<section id="internship">
+  <div class="container">
+    <div class="sec-hd rv"><div class="sec-tag">Internship</div><h2 class="sec-title">美光企業實習機會</h2><p class="sec-desc">修畢微學程,直通美光實習,18週深度場域浸潤,從學生蛻變為工程師</p></div>
+    <div class="int-grid">
+      <div class="icard rv">
+        <div class="icard-icon">🏭</div>
+        <h3>台灣美光記憶體(中科)</h3>
+        <p>位於台中后里中部科學園區,全球最大 DRAM 製造基地,榮獲 WEF 全球燈塔工廠認證。</p>
+        <ul class="blist"><li>製造生產工程師實習職缺</li><li>18週學期制深度實習</li><li>企業導師一對一指導</li><li>實習期間住宿支援</li></ul>
+      </div>
+      <div class="icard rv d1">
+        <div class="icard-icon">🔬</div>
+        <h3>台灣美光晶圓科技(桃園)</h3>
+        <p>位於桃園龜山華亞科技園區,專注尖端晶圓製造技術,具備領先業界的微影與薄膜製程能力。</p>
+        <ul class="blist"><li>製造生產工程師實習職缺</li><li>18週學期制深度實習</li><li>企業導師一對一指導</li><li>實習期間住宿支援</li></ul>
+      </div>
+      <div class="icard rv d2">
+        <div class="icard-icon">🎯</div>
+        <h3>甄選流程</h3>
+        <p>多階段甄選確保學生具備適當基礎,修課學生享有優先面試通道。</p>
+        <ul class="blist"><li>修課學生享優先面試通道</li><li>數位學習履歷直接提交</li><li>美光主管技術面試</li><li>行前說明會 + 職前輔導</li></ul>
+      </div>
+    </div>
+    <div class="salary-box rv">
+      <div class="salary-grid">
+        <div><div class="sal-num">5<em>萬</em></div><div class="sal-lbl">月薪津貼(元/月)</div></div>
+        <div><div class="sal-num">110<em>元</em></div><div class="sal-lbl">每日餐費補貼</div></div>
+        <div><div class="sal-num">18<em>週</em></div><div class="sal-lbl">學期制實習時長</div></div>
+        <div><div class="sal-num" style="font-size:1.8rem;">預聘<em>機會</em></div><div class="sal-lbl">表現優異者獲正職錄取通知</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certificate -->
+<section id="certificate">
+  <div class="container">
+    <div class="sec-hd rv"><div class="sec-tag">Certification</div><h2 class="sec-title">證照輔導</h2><p class="sec-desc">課程搭配多元證照輔導,讓你的能力有所憑證,強化就業競爭力</p></div>
+    <div class="cert-grid">
+      <div class="cert-card rv"><div class="cert-icon">🏅</div><h3>iPAS 智慧生產工程師(初級)</h3><p>經濟部推動,驗證智慧製造系統整合基礎能力,直接對接半導體廠智慧製造職能需求。</p><span class="cert-badge">主要輔導目標</span></div>
+      <div class="cert-card rv d1"><div class="cert-icon">🤖</div><h3>iPAS AI 應用規劃師</h3><p>驗證 AI 工具應用與規劃能力,對應課程中 GenAI 賦能開發的實務訓練,展現數位轉型職能。</p><span class="cert-badge">選擇性輔導</span></div>
+      <div class="cert-card rv d2"><div class="cert-icon">💻</div><h3>TQC+ 程式語言(VBA)</h3><p>驗證 Excel VBA 自動化程式設計能力,對應智慧機械整合技術課程的實作訓練成果。</p><span class="cert-badge">選擇性輔導</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Visits -->
+<section id="visits">
+  <div class="container">
+    <div class="sec-hd rv"><div class="sec-tag">Field Visits</div><h2 class="sec-title">企業參訪計畫</h2><p class="sec-desc">走出教室,親眼見識世界頂尖半導體製造現場</p></div>
+    <div class="visit-grid">
+      <div class="vcard rv">
+        <div class="vimg v1">🏭</div>
+        <div class="vbody">
+          <h3>台灣美光記憶體股份有限公司</h3>
+          <p>參觀美光台中廠,包含公司簡介、Showroom Tour,以及與現場工程師面對面交流,深入了解記憶體在 AI、物聯網等領域的重要角色與半導體製造流程。</p>
+          <div class="vmeta"><span>📅 2026年11月</span><span>📍 台中后里中科</span><span>🎓 美光生產製造實務</span></div>
+        </div>
+      </div>
+      <div class="vcard rv d1">
+        <div class="vimg v2">🔬</div>
+        <div class="vbody">
+          <h3>台灣半導體研究中心(TSRI)</h3>
+          <p>參觀無塵室、光刻實驗室、電子顯微鏡與奈米量測設備等頂尖研究設施,由研究人員分享研究方向、工作內容與職涯路徑,深化技術理解與產業視野。</p>
+          <div class="vmeta"><span>📅 2027年4月</span><span>🎓 智慧機械整合技術</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="sec-hd rv"><div class="sec-tag">FAQ</div><h2 class="sec-title">常見問題</h2><p class="sec-desc">有任何疑問?這裡有你最想知道的答案</p></div>
+    <div class="faq-list">
+
+      <div class="faq-item rv">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>哪些學生可以報名這個微學程?</span><div class="faq-ico">+</div></div>
+        <div class="faq-a"><p>本微學程開放<strong>全校學生</strong>報名,不限系所。無論你是哪個科系,只要對半導體產業有興趣,都歡迎加入!建議<strong>三年級</strong>學生優先報名,從三下開始修課,四上深化實務,四下直接赴美光實習,時程最為順暢。</p></div>
+      </div>
+
+      <div class="faq-item rv d1">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>微學程共有幾門課?必修是哪三門?</span><div class="faq-ico">+</div></div>
+        <div class="faq-a"><p>微學程共有 <strong>3 門必修課程</strong>,分別是:<br><br>
+          ① <strong>產業實習導論</strong>(三年級下學期,1學分)— 基礎層級,職前準備、履歷撰寫、面試訓練<br>
+          ② <strong>智慧機械整合技術</strong>(三年級下學期,3學分)— 核心層級,SECS/GEM 通訊 + GenAI 賦能開發<br>
+          ③ <strong>美光生產製造實務</strong>(四年級上學期,3學分)— 進階/應用層級,美光業師親授 15 小時 + PBL 專題<br><br>
+          選修課程(半導體製程技術、作業研究、生產排程)若系上有名稱相似、內容相關或性質相近的課程,均可申請採認,不需重複修課。</p></div>
+      </div>
+
+      <div class="faq-item rv d2">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>選修課程可以用系上課程採認嗎?</span><div class="faq-ico">+</div></div>
+        <div class="faq-a"><p>可以!本微學程規劃三門選修課程:半導體製程技術(基礎)、作業研究(核心)、生產排程(核心)。<strong>各系所開設之名稱相似、內容相關或性質相近的必選修課程,均可申請採認,不需重複修課。</strong>例如:固態電子可採認半導體製程技術、管理科學可採認作業研究、生產管理可採認生產排程等。實際採認資格以微學程工作小組審議為準,建議提前洽詢創能學院辦公室確認。</p></div>
+      </div>
+
+      <div class="faq-item rv">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>美光業師會來上幾個小時的課?</span><div class="faq-ico">+</div></div>
+        <div class="faq-a"><p>在「美光生產製造實務」這門必修課中,美光業師將<strong>親自規劃並授課 15 小時(共 5 週)</strong>,帶入美光先進記憶體產線的真實運作知識,包含良率提升工程、異常排除邏輯等實務內容。此外,在「智慧機械整合技術」課程中,美光業師也會參與授課,讓你直接從業界第一線學習。</p></div>
+      </div>
+
+      <div class="faq-item rv d1">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>如何爭取到美光實習機會?</span><div class="faq-ico">+</div></div>
+        <div class="faq-a"><p>爭取美光實習的流程如下:<br><br>
+          ① 三年級下學期修習「智慧機械整合技術」與「產業實習導論」<br>
+          ② 四年級上學期修習「美光生產製造實務」,課程中表現良好<br>
+          ③ 課程尾端參加美光 × 逢甲實習招募說明會,提交履歷與數位學習履歷<br>
+          ④ 通過美光主管的技術與行為面試<br>
+          ⑤ 簽訂三方實習合約,四年級下學期正式赴美光報到<br><br>
+          修課學生享有<strong>優先面試通道</strong>,課程中的專題作品集也會直接提交給美光審查!</p></div>
+      </div>
+
+      <div class="faq-item rv d2">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>實習期間有薪水嗎?有其他福利嗎?</span><div class="faq-ico">+</div></div>
+        <div class="faq-a"><p>有!美光提供相當優渥的實習待遇:<br><br>
+          💰 <strong>月薪津貼:50,000 元/月</strong><br>
+          🍱 <strong>每日餐費補貼:110 元/日</strong><br>
+          🏠 <strong>住宿支援:依美光規劃提供</strong><br>
+          📋 <strong>勞健保及團體保險</strong>全程保障<br><br>
+          實習期間為 18 週(約一個學期),可抵免實習學分。表現優異的實習生更有機會在實習結束前獲得<strong>正職預聘通知</strong>,實現「畢業即就業」!</p></div>
+      </div>
+
+      <div class="faq-item rv">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>我沒有半導體背景,可以報名嗎?</span><div class="faq-ico">+</div></div>
+        <div class="faq-a"><p>完全可以!本微學程的設計初衷就是培育<strong>跨域人才</strong>,課程採「先理論、後實務」的漸進式教學,從基礎製程原理開始,不需要有半導體背景也能跟上。美光需要的不只是製程工程師,也需要懂數據分析、AI 工具、生產管理的跨域人才。只要你有學習熱忱,歡迎加入!</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="sec-tag" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:white;">立即行動</div>
+    <h2 class="sec-title" style="margin-top:1rem;">準備好進入美光了嗎?</h2>
+    <p class="cta-desc">名額有限,把握這個直通全球頂尖半導體廠的機會。<br>修課 → 實習 → 預聘,你的半導體職涯從這裡開始。</p>
+    <div class="cta-btns">
+      <a href="https://ischool.fcu.edu.tw/" target="_blank" class="btn btn-white">📧 聯絡創能學院辦公室</a>
+      <a href="#courses" class="btn btn-ghost">📚 再看一次課程規劃</a>
+    </div>
+    <p class="cta-note">洽詢聯絡:創能學院辦公室|逢甲大學文華路100號<br>有任何問題歡迎直接來信或親洽創能學院辦公室</p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>逢甲大學創能學院 × 台灣美光記憶體股份有限公司</strong><br>
+  記憶體生產製造人才培育微學程|115學年度<br>
+  <span style="font-size:0.78rem;opacity:0.55;display:block;margin-top:0.4rem;">本頁面資訊僅供學生參考,課程細節以正式公告為準</span></p>
+</footer>
+
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* PARTICLES */
+(function(){
+  const c=document.getElementById('particles');
+  const cols=['#c8102e','#ff6b8a','#ffffff','#0f3460','#e94560'];
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div'); p.className='pt';
+    const s=Math.random()*5+2;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${Math.random()*14+9}s;animation-delay:${Math.random()*10}s;`;
+    c.appendChild(p);
+  }
+})();
+
+/* COUNTER */
+function countTo(el,target,suffix){
+  let start=null; const dur=1400;
+  function step(ts){ if(!start)start=ts; const p=Math.min((ts-start)/dur,1); const ease=1-Math.pow(1-p,3); el.innerHTML=Math.floor(ease*target)+'<em>'+suffix+'</em>'; if(p<1)requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}
+const statsObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ setTimeout(()=>countTo(document.getElementById('c1'),18,'週'),0); setTimeout(()=>countTo(document.getElementById('c2'),5,'萬'),150); setTimeout(()=>countTo(document.getElementById('c3'),3,'門'),300); setTimeout(()=>countTo(document.getElementById('c4'),15,'小時'),450); statsObs.disconnect(); } });
+},{threshold:0.5});
+statsObs.observe(document.querySelector('.hero-stats'));
+
+/* SCROLL */
+window.addEventListener('scroll',()=>{
+  const st=window.scrollY; const dh=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('prog').style.width=(st/dh*100)+'%';
+  const bt=document.getElementById('backTop'); st>400?bt.classList.add('show'):bt.classList.remove('show');
+});
+
+/* REVEAL */
+const rvObs=new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting)e.target.classList.add('vis'); }); },{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+
+/* TABS */
+function switchTab(id,btn){ document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active')); document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active')); btn.classList.add('active'); document.getElementById('tab-'+id).classList.add('active'); }
+
+/* FAQ */
+function toggleFaq(el){ const item=el.parentElement; const open=item.classList.contains('open'); document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open')); if(!open)item.classList.add('open'); }
+
+/* NAV */
+function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+document.querySelectorAll('a[href^="#"]').forEach(a=>{ a.addEventListener('click',function(e){ const t=document.querySelector(this.getAttribute('href')); if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-68,behavior:'smooth'});document.getElementById('navLinks').classList.remove('open');} }); });
+
+/* ACTIVE NAV */
+const secs=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{ let cur=''; secs.forEach(s=>{ if(window.scrollY>=s.offsetTop-110)cur=s.id; }); document.querySelectorAll('.nav-links a').forEach(a=>{ a.style.background=''; a.style.color=''; if(a.getAttribute('href')==='#'+cur){a.style.background='rgba(200,16,46,0.2)';a.style.color='white';} }); });
+</script>
+</body>
+</html>
